@@ -111,3 +111,4 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - **Styling:** Tailwind CSS + Lucide Icons
 - **Blockchain:** `@solana/web3.js` (Solana Mainnet RPC + Browser Wallet Connect)
 - **Market & Onchain Data:** CoinGecko API (Analyst/Pro Onchain & OHLCV endpoints)
+
