@@ -110,12 +110,20 @@ export async function fetchSolanaTokenOnchainSecurity(
 
   try {
     const rpcUrl = process.env.SOLANA_RPC_URL?.trim() || DEFAULT_RPC;
-    const connection = new Connection(rpcUrl, "confirmed");
+      const connection = new Connection(rpcUrl, {
+      commitment: "confirmed",
+      disableRetryOnRateLimit: true,
+    });
     const mintPubkey = new PublicKey(trimmed);
+
+    const largestWithTimeout = Promise.race([
+      connection.getTokenLargestAccounts(mintPubkey).catch(() => null),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 1800)),
+    ]);
 
     const [accountInfo, largestAccounts] = await Promise.all([
       connection.getParsedAccountInfo(mintPubkey),
-      connection.getTokenLargestAccounts(mintPubkey).catch(() => null),
+      largestWithTimeout,
     ]);
 
     const val = accountInfo.value;
